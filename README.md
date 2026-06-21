@@ -1,7 +1,9 @@
-# CineBook UI
+# 🎬 CineBook UI
 
 Frontend for the CineBook movie ticket booking system.
 Built with React 19, TypeScript, Vite, Tailwind CSS, and Shadcn/ui.
+
+---
 
 ## Tech Stack
 
@@ -15,7 +17,10 @@ Built with React 19, TypeScript, Vite, Tailwind CSS, and Shadcn/ui.
 | Forms         | React Hook Form + Zod                     |
 | State         | Zustand (auth)                            |
 | HTTP          | Axios (with JWT refresh interceptor)      |
+| Testing       | Vitest + Testing Library — 32 tests       |
 | Fonts         | Geist Variable                            |
+
+---
 
 ## Getting Started
 
@@ -55,6 +60,8 @@ This creates:
 - Regular user → jaspreet@cinebook.dev / User1234
 - 3 movies, 2 theatres, shows for the next 7 days
 
+---
+
 ## Pages
 
 | Route              | Description                | Auth       |
@@ -71,46 +78,73 @@ This creates:
 | `/admin/theatres`  | Theatre management         | Admin only |
 | `/admin/shows`     | Show scheduling            | Admin only |
 
+---
+
+## Test Coverage
+
+| File                        | Tests        | What's Covered                                                                         |
+| --------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| `hooks/useDebounce.test.ts` | 4            | Debounce timing, cleanup, rapid input handling                                         |
+| `store/auth.store.test.ts`  | 12           | setAuth, clearAuth, updateUser, selectors, localStorage persistence                    |
+| `pages/MoviesPage.test.tsx` | 16           | Render states, search debounce, genre/language filters, URL state sync, error handling |
+| **Total**                   | **32 tests** | Hooks, state management, and complex page behaviour                                    |
+
+```bash
+npm test             # Run all tests
+npm run test:ui      # Visual test UI in browser
+npm run test:watch   # Watch mode during development
+```
+
+Tests use Vitest + Testing Library — fully mocked, no backend needed to run.
+
+---
+
 ## Project Structure
 
 ```
 src/
-├── api/              # All backend API calls (one file per service)
-│   ├── client.ts     # Axios instance with JWT refresh interceptor
+├── api/                  # All backend API calls (one file per service)
+│   ├── client.ts         # Axios instance with JWT refresh interceptor
 │   ├── auth.api.ts
 │   ├── movies.api.ts
 │   ├── shows.api.ts
 │   ├── bookings.api.ts
 │   └── payments.api.ts
 ├── components/
-│   ├── ui/           # Shadcn components
-│   ├── layout/       # Navbar, MainLayout, AdminLayout, ProtectedRoute
-│   ├── movies/       # MovieCard, MovieGrid, MovieFilters
-│   ├── shows/        # ShowCard, ShowList
-│   ├── seats/        # SeatGrid, SeatLegend  ← main demo piece
-│   ├── booking/      # BookingCard, BookingSummary
-│   └── admin/        # MovieForm, TheatreForm, ShowForm
+│   ├── ui/               # Shadcn components
+│   ├── layout/           # Navbar, MainLayout, AdminLayout, ProtectedRoute
+│   └── movies/           # MovieCard
 ├── pages/
-│   ├── auth/         # LoginPage, RegisterPage
-│   ├── movies/       # MoviesPage, MovieDetailPage
-│   ├── booking/      # SeatSelectionPage, BookingConfirmPage, MyBookingsPage
-│   ├── user/         # ProfilePage
-│   └── admin/        # AdminDashboardPage, AdminMoviesPage, etc.
-├── hooks/            # useAuth, useBooking, useSeatSelection
+│   ├── auth/             # LoginPage, RegisterPage
+│   ├── movies/           # MoviesPage, MovieDetailPage
+│   ├── booking/          # SeatSelectionPage, BookingConfirmPage, MyBookingsPage
+│   ├── user/             # ProfilePage
+│   └── admin/            # AdminDashboardPage, AdminMoviesPage, AdminTheatresPage, AdminShowsPage
+├── __tests__/
+│   ├── hooks/            # useDebounce.test.ts
+│   ├── store/            # auth.store.test.ts
+│   └── pages/            # MoviesPage.test.tsx
+├── hooks/
+│   └── index.ts          # useDebounce
 ├── store/
-│   └── auth.store.ts # Zustand auth store with persistence
+│   └── auth.store.ts     # Zustand auth store with persistence
 ├── types/
-│   └── index.ts      # All TypeScript interfaces
+│   └── index.ts          # All TypeScript interfaces
 └── lib/
-    ├── utils.ts      # cn, formatters, seat helpers
-    └── constants.ts  # API URL, limits, color maps
+    ├── utils.ts          # cn, formatters, seat helpers
+    └── constants.ts      # API URL, limits, color maps
 ```
+
+---
 
 ## Scripts
 
 ```bash
-npm run dev       # Start dev server
-npm run build     # Type-check + build
-npm run preview   # Preview production build
-npm run lint      # ESLint
+npm run dev          # Start dev server
+npm run build        # Type-check + build
+npm run preview      # Preview production build
+npm run lint         # ESLint
+npm test             # Run tests
+npm run test:ui      # Visual test UI
+npm run test:watch   # Watch mode
 ```
